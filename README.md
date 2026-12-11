@@ -21,7 +21,7 @@ Built with HTML, CSS and JavaScript and hosted on GitHub Pages.
 https://aliyanshahid2007-ctrl.github.io/ist-society-website/  *(active after deployment)*
 
 ## Project Board
-(add your board URL here)
+https://github.com/users/aliyanshahid2007-ctrl/projects/1
 
 ## Course
 EE-109203 Applications of ICT, Fall 2026
