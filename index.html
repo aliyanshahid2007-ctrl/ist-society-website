@@ -5,23 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aeronautics Hercules | IST Student Aerospace Society</title>
   <style>
+    :root {
+      --bg-dark: #060d1f;
+      --bg-navy: #0f172a;
+      --bg-light: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-cyan: #0ea5e9;
+      --accent-gold: #f59e0b;
+      --border-light: #e2e8f0;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      color: #1f2937;
-      background-color: #f9fafb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-light);
     }
+
+    /* Sticky Navigation */
     header {
-      background-color: #0f172a;
-      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(6, 13, 31, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 0.95rem 1.5rem;
     }
+
     nav {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -29,79 +50,289 @@
       align-items: center;
       gap: 1rem;
     }
+
     .brand {
       color: #ffffff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
+
+    .brand span {
+      color: var(--accent-gold);
+    }
+
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
+
     .nav-links a {
-      color: #e2e8f0;
+      color: #cbd5e1;
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
+
     .nav-links a:hover,
-    .nav-links a:focus {
-      color: #38bdf8;
-      text-decoration: underline;
+    .nav-links a:focus,
+    .nav-links a.active {
+      color: #ffffff;
+      border-bottom-color: var(--accent-cyan);
     }
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
+
+    /* Aerospace Hero Banner */
+    .hero-wrapper {
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg-dark) 70%);
+      color: #f8fafc;
+      padding: 4rem 1.5rem;
+      border-bottom: 3px solid var(--accent-gold);
     }
+
     .hero {
-      display: grid;
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-      text-align: center;
-    }
-    .hero img {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 12px;
+      max-width: 1080px;
       margin: 0 auto;
-      display: block;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 2.5rem;
     }
-    section {
-      background: #ffffff;
-      padding: 1.5rem;
-      border-radius: 8px;
-      border: 1px solid #e5e7eb;
+
+    .badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-cyan);
+      color: #060d1f;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #94a3b8;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-emblem {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-emblem img {
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 40px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .section-header {
       margin-bottom: 1.5rem;
     }
-    h1, h2 {
-      color: #0f172a;
-      margin-bottom: 0.75rem;
-    }
-    ul.members {
-      list-style: disc;
-      padding-left: 1.5rem;
-    }
-    ul.members li {
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--bg-navy);
       margin-bottom: 0.35rem;
     }
-    footer {
-      text-align: center;
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* About & Focus Pillars */
+    .about-box {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 2.5rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .pillar-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-cyan);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--bg-navy);
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Team Members Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
       padding: 1.5rem;
-      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-navy), var(--accent-cyan));
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .member-info h3 {
+      font-size: 1.05rem;
+      color: var(--bg-navy);
+      margin-bottom: 0.15rem;
+    }
+
+    .member-info span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
       font-size: 0.9rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer strong {
+      color: #f8fafc;
+    }
+
+    /* Mobile Layout */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-emblem {
+        order: -1;
+      }
+      .hero-emblem img {
+        max-width: 220px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
     <nav aria-label="Primary Navigation">
-      <span class="brand">Aeronautics Hercules</span>
+      <span class="brand">Aeronautics <span>Hercules</span></span>
       <div class="nav-links">
-        <a href="index.html">Home</a>
+        <a href="index.html" class="active">Home</a>
         <a href="pages/achievements.html">Achievements</a>
         <a href="pages/events.html">Events</a>
         <a href="pages/join.html">Join Us</a>
@@ -109,36 +340,86 @@
     </nav>
   </header>
 
-  <main>
+  <div class="hero-wrapper">
     <section class="hero">
-      <img src="images/Gemini_Generated_Image_e02855a733fc73be.jpeg" alt="Aeronautics Hercules Society Emblem" />
       <div>
-        <h1>Aeronautics Hercules</h1>
+        <span class="badge">IST &bull; Dept. of Aeronautics &amp; Astronautics</span>
+        <h1>Engineering the Future of Flight &amp; Space</h1>
         <p>
-          Official student aerospace society affiliated with the Department of Aeronautics &amp; Astronautics at the Institute of Space Technology (IST), Islamabad.
+          Official student aerospace society at the Institute of Space Technology (IST), Islamabad—uniting innovators in aviation, rocketry, UAV design, and orbital systems.
         </p>
+        <div class="hero-actions">
+          <a href="pages/join.html" class="btn-primary">Join the Society</a>
+          <a href="pages/events.html" class="btn-secondary">Explore Events</a>
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <img src="images/Gemini_Generated_Image_e02855a733fc73be.jpeg" alt="Aeronautics Hercules Society Emblem" />
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section id="about" class="about-box">
+      <div class="section-header">
+        <h2>About the Society</h2>
+        <p>
+          Aeronautics Hercules bridges classroom theory and real-world aerospace engineering through hands-on build cycles, technical workshops, and national competitions.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <h3>UAV &amp; Flight Systems</h3>
+          <p>Designing, simulating, and flight-testing fixed-wing aircraft and autonomous multi-rotor platforms.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>Rocketry &amp; Propulsion</h3>
+          <p>Exploring solid/hybrid propulsion, aerodynamic stability, and telemetry systems for high-power rocketry.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>Workshops &amp; Outreach</h3>
+          <p>Hosting CAD modeling bootcamps, wind-tunnel sessions, and space awareness seminars across IST.</p>
+        </div>
       </div>
     </section>
 
-    <section id="about">
-      <h2>About the Society</h2>
-      <p>
-        Aeronautics Hercules brings together students passionate about aviation, rocketry, UAV design, and space exploration through hands-on workshops, technical competitions, and collaborative engineering projects at IST.
-      </p>
-    </section>
-
     <section id="members">
-      <h2>Team Members</h2>
-      <ul class="members">
-        <li>Muhammad Aliyan Shahid</li>
-        <li>Zainab Fatima</li>
-        <li>Ibrahim Siddiqui</li>
-      </ul>
+      <div class="section-header">
+        <h2>Core Team Members</h2>
+        <p>Student leads driving Aeronautics Hercules initiatives and web operations.</p>
+      </div>
+
+      <div class="members-grid">
+        <div class="member-card">
+          <div class="avatar">AS</div>
+          <div class="member-info">
+            <h3>Muhammad Aliyan Shahid</h3>
+            <span>Core Team Member &bull; IST</span>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="avatar">ZF</div>
+          <div class="member-info">
+            <h3>Zainab Fatima</h3>
+            <span>Core Team Member &bull; IST</span>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="avatar">IS</div>
+          <div class="member-info">
+            <h3>Ibrahim Siddiqui</h3>
+            <span>Core Team Member &bull; IST</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Aeronautics Hercules &mdash; Institute of Space Technology (IST), Islamabad</p>
+    <p>&copy; 2026 <strong>Aeronautics Hercules</strong> &mdash; Department of Aeronautics &amp; Astronautics, Institute of Space Technology (IST), Islamabad</p>
   </footer>
 </body>
 </html>
