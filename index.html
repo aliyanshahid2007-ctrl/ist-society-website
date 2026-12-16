@@ -58,13 +58,16 @@
     .hero {
       display: grid;
       gap: 1.25rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
     }
     .hero img {
       width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border-radius: 8px;
+      max-width: 340px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 0 auto;
       display: block;
     }
     section {
@@ -108,13 +111,13 @@
 
   <main>
     <section class="hero">
+      <img src="images/Gemini_Generated_Image_e02855a733fc73be.jpeg" alt="Aeronautics Hercules Society Emblem" />
       <div>
         <h1>Aeronautics Hercules</h1>
         <p>
           Official student aerospace society affiliated with the Department of Aeronautics &amp; Astronautics at the Institute of Space Technology (IST), Islamabad.
         </p>
       </div>
-      <img src="images/Gemini_Generated_Image_e02855a733fc73be.jpeg" alt="Aeronautics Hercules aerospace society banner" />
     </section>
 
     <section id="about">
