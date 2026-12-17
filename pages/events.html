@@ -1,78 +1,101 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Events | Aeronautics Hercules</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="../index.html" class="brand">Aeronautics <span>Hercules</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="join.html">Join Us</a>
+      </div>
+    </nav>
+  </header>
 
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="events.html">Events</a>
-    <a href="achievements.html">Achievements</a>
-    <a href="join.html">Join Us</a>
-  </nav>
+  <div class="page-banner">
+    <div class="banner-inner">
+      <span class="badge">2027 Calendar</span>
+      <h1>Society Events &amp; Schedule</h1>
+      <p>Workshops, competitions, guest lectures, and technical lab visits hosted by Aeronautics Hercules at IST.</p>
+    </div>
+  </div>
 
-  <h1>Society Events &amp; Schedule</h1>
+  <main>
+    <div class="schedule-card">
+      <div class="schedule-header">
+        <h2>Upcoming Events 2027</h2>
+        <span>6 Scheduled Sessions</span>
+      </div>
 
-  <table border="1">
-    <caption>Upcoming Events 2027</caption>
-    <thead>
-      <tr>
-        <th>Event</th>
-        <th>Date</th>
-        <th>Time</th>
-        <th>Venue</th>
-        <th>Type</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Rocket Building Workshop</td>
-        <td>10 Jan 2027</td>
-        <td>10:00 AM</td>
-        <td>Aeronautics Lab</td>
-        <td>Workshop</td>
-      </tr>
-      <tr>
-        <td>Drone Racing Competition</td>
-        <td>24 Jan 2027</td>
-        <td>2:00 PM</td>
-        <td>IST Main Ground</td>
-        <td>Competition</td>
-      </tr>
-      <tr>
-        <td>Guest Lecture: Future of Spaceflight</td>
-        <td>05 Feb 2027</td>
-        <td>11:00 AM</td>
-        <td>Auditorium</td>
-        <td>Lecture</td>
-      </tr>
-      <tr>
-        <td>Aircraft Design Challenge</td>
-        <td>20 Feb 2027</td>
-        <td>9:30 AM</td>
-        <td>Seminar Hall</td>
-        <td>Competition</td>
-      </tr>
-      <tr>
-        <td>Stargazing Night</td>
-        <td>06 Mar 2027</td>
-        <td>8:00 PM</td>
-        <td>Rooftop, Block A</td>
-        <td>Social</td>
-      </tr>
-      <tr>
-        <td>Wind Tunnel Lab Visit</td>
-        <td>19 Mar 2027</td>
-        <td>1:00 PM</td>
-        <td>Aeronautics Lab</td>
-        <td>Visit</td>
-      </tr>
-    </tbody>
-  </table>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Venue</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="event-name">Rocket Building Workshop</td>
+              <td>10 Jan 2027</td>
+              <td>10:00 AM</td>
+              <td>Aeronautics Lab</td>
+              <td><span class="type-pill type-workshop">Workshop</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Drone Racing Competition</td>
+              <td>24 Jan 2027</td>
+              <td>2:00 PM</td>
+              <td>IST Main Ground</td>
+              <td><span class="type-pill type-competition">Competition</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Guest Lecture: Future of Spaceflight</td>
+              <td>05 Feb 2027</td>
+              <td>11:00 AM</td>
+              <td>Auditorium</td>
+              <td><span class="type-pill type-lecture">Lecture</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Aircraft Design Challenge</td>
+              <td>20 Feb 2027</td>
+              <td>9:30 AM</td>
+              <td>Seminar Hall</td>
+              <td><span class="type-pill type-competition">Competition</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Stargazing Night</td>
+              <td>06 Mar 2027</td>
+              <td>8:00 PM</td>
+              <td>Rooftop, Block A</td>
+              <td><span class="type-pill type-social">Social</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Wind Tunnel Lab Visit</td>
+              <td>19 Mar 2027</td>
+              <td>1:00 PM</td>
+              <td>Aeronautics Lab</td>
+              <td><span class="type-pill type-visit">Visit</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Aeronautics Hercules</strong> &mdash; Department of Aeronautics &amp; Astronautics, Institute of Space Technology (IST), Islamabad</p>
+  </footer>
 </body>
 </html>
