@@ -1,1 +1,335 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events | Aeronautics Hercules</title>
+  <style>
+    :root {
+      --bg-dark: #060d1f;
+      --bg-navy: #0f172a;
+      --bg-light: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-cyan: #0ea5e9;
+      --accent-gold: #f59e0b;
+      --border-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Navigation (Relative paths from pages/ folder) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(6, 13, 31, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 0.95rem 1.5rem;
+    }
+
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus,
+    .nav-links a.active {
+      color: #ffffff;
+      border-bottom-color: var(--accent-cyan);
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg-dark) 70%);
+      color: #f8fafc;
+      padding: 3rem 1.5rem;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .banner-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-banner p {
+      color: #cbd5e1;
+      max-width: 600px;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      flex: 1;
+    }
+
+    .schedule-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .schedule-header {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .schedule-header h2 {
+      font-size: 1.35rem;
+      color: var(--bg-navy);
+    }
+
+    .schedule-header span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background-color: #f8fafc;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    th {
+      padding: 0.95rem 1.25rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .event-name {
+      font-weight: 700;
+      color: var(--bg-navy);
+    }
+
+    .type-pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .type-workshop { background: #e0f2fe; color: #0369a1; }
+    .type-competition { background: #fef3c7; color: #b45309; }
+    .type-lecture { background: #ede9fe; color: #6d28d9; }
+    .type-social { background: #dcfce7; color: #15803d; }
+    .type-visit { background: #f1f5f9; color: #334155; }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer strong {
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="../index.html" class="brand">Aeronautics <span>Hercules</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="join.html">Join Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-banner">
+    <div class="banner-inner">
+      <span class="badge">2027 Calendar</span>
+      <h1>Society Events &amp; Schedule</h1>
+      <p>Workshops, competitions, guest lectures, and technical lab visits hosted by Aeronautics Hercules at IST.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="schedule-card">
+      <div class="schedule-header">
+        <h2>Upcoming Events 2027</h2>
+        <span>6 Scheduled Sessions</span>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Venue</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="event-name">Rocket Building Workshop</td>
+              <td>10 Jan 2027</td>
+              <td>10:00 AM</td>
+              <td>Aeronautics Lab</td>
+              <td><span class="type-pill type-workshop">Workshop</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Drone Racing Competition</td>
+              <td>24 Jan 2027</td>
+              <td>2:00 PM</td>
+              <td>IST Main Ground</td>
+              <td><span class="type-pill type-competition">Competition</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Guest Lecture: Future of Spaceflight</td>
+              <td>05 Feb 2027</td>
+              <td>11:00 AM</td>
+              <td>Auditorium</td>
+              <td><span class="type-pill type-lecture">Lecture</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Aircraft Design Challenge</td>
+              <td>20 Feb 2027</td>
+              <td>9:30 AM</td>
+              <td>Seminar Hall</td>
+              <td><span class="type-pill type-competition">Competition</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Stargazing Night</td>
+              <td>06 Mar 2027</td>
+              <td>8:00 PM</td>
+              <td>Rooftop, Block A</td>
+              <td><span class="type-pill type-social">Social</span></td>
+            </tr>
+            <tr>
+              <td class="event-name">Wind Tunnel Lab Visit</td>
+              <td>19 Mar 2027</td>
+              <td>1:00 PM</td>
+              <td>Aeronautics Lab</td>
+              <td><span class="type-pill type-visit">Visit</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Aeronautics Hercules</strong> &mdash; Department of Aeronautics &amp; Astronautics, Institute of Space Technology (IST), Islamabad</p>
+  </footer>
+</body>
+</html>
