@@ -125,6 +125,19 @@
       border-radius: 50%;
       border: 2px solid rgba(245, 158, 11, 0.65);
     }
+    
+    .gallery-visual.photo {
+      padding: 0;
+    }
+
+    .gallery-visual.photo img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      border-radius: 0;
+      border: none;
+    }
 
     .gallery-placeholder {
       color: #7dd3fc;
@@ -289,8 +302,8 @@
 
         <div class="col-md-4">
           <div class="gallery-card shadow-sm h-100">
-            <div class="gallery-visual">
-              <div class="gallery-placeholder">UAV Wing &amp; Airframe Lab</div>
+                                               <div class="gallery-visual photo">
+              <img src="../images/wing-design.png" alt="Balsa wing ribs and carbon spar assembly in the Aeronautics Lab" />
             </div>
             <div class="p-3">
               <h3 class="h6 fw-bold mb-1">Composite Wing Fabrication</h3>
@@ -301,8 +314,8 @@
 
         <div class="col-md-4">
           <div class="gallery-card shadow-sm h-100">
-            <div class="gallery-visual">
-              <div class="gallery-placeholder">Wind Tunnel &amp; CFD Testing</div>
+                        <div class="gallery-visual photo">
+              <img src="../images/wing-testing.png" alt="Airfoil prototype in the subsonic wind tunnel with lift-to-drag polar on screen" />
             </div>
             <div class="p-3">
               <h3 class="h6 fw-bold mb-1">Subsonic Wind Tunnel Session</h3>
